@@ -1,0 +1,33 @@
+# Django Backend Dependencies
+# Python 3.12+ required
+
+# Django 6.0 - Note: Use latest stable if 6.0 not released
+django>=5.2,<7.0
+
+# Django REST Framework
+djangorestframework>=3.15.0
+djangorestframework-camel-case>=1.4.0
+
+# Database
+psycopg[binary]>=3.1.0
+
+# Redis/Caching
+redis>=5.0.0
+django-redis>=5.4.0
+
+# CORS
+django-cors-headers>=4.3.0
+
+# API Documentation
+drf-spectacular>=0.27.0
+
+# Authentication
+djangorestframework-simplejwt>=5.3.0
+
+# Development/Testing
+pytest>=8.0.0
+pytest-django>=4.5.0
+pytest-asyncio>=0.23.0
+
+# Async support
+uvicorn[standard]>=0.27.0

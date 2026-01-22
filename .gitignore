@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# Build outputs
+.next/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+mediafiles/
+
+# Turbo
+.turbo/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Testing
+coverage/
+.pytest_cache/
+htmlcov/

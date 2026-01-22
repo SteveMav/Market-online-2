@@ -1,0 +1,25 @@
+{
+  "name": "market-online-2",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:api": "cd apps\\api && .venv\\Scripts\\python manage.py runserver 0.0.0.0:8000",
+    "dev:web": "turbo dev --filter=@market-online-2/web",
+    "build": "turbo build",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "db:migrate": "cd apps\\api && .venv\\Scripts\\python manage.py migrate",
+    "db:makemigrations": "cd apps\\api && .venv\\Scripts\\python manage.py makemigrations",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "turbo": "^2.7.5"
+  }
+}

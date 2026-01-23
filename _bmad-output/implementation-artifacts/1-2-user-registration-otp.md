@@ -21,23 +21,23 @@ so that I can create a verified account on the platform.
 
 ## Tasks / Subtasks
 
-- [ ] Backend: Custom User Model (`apps/api/modules/users`)
-    - [ ] Create `CustomUser` model inheriting from `AbstractUser`
-    - [ ] Add fields: `phone_number` (unique), `role` (Buyer/Seller/Courier), `is_verified`
-    - [ ] Configure `AUTH_USER_MODEL` in settings
-- [ ] Backend: Registration API
-    - [ ] Implement Djoser or custom ViewSet for registration
-    - [ ] Logic: Create user -> Generate OTP (Redis/Cache) -> Send simulated email (Console Backend)
-    - [ ] Endpoint: `POST /api/v1/auth/users/` (Register)
-    - [ ] Endpoint: `POST /api/v1/auth/users/activation/` (Verify OTP)
-- [ ] Frontend: Auth Store & Types (`apps/web`)
-    - [ ] Define `User` interface in `types/auth.ts`
-    - [ ] Implement `useAuth` hook (or similar state) to handle registration flow
-- [ ] Frontend: Registration UI
-    - [ ] Create `RegisterPage.tsx`
-    - [ ] Form: Email, Phone, Password, Role Selection
-    - [ ] OTP Input Dialog/Screen
-    - [ ] Error handling (e.g., "User already exists")
+- [x] Backend: Custom User Model (`apps/api/modules/users`)
+    - [x] Create `CustomUser` model inheriting from `AbstractUser`
+    - [x] Add fields: `phone_number` (unique), `role` (Buyer/Seller/Courier), `is_verified`
+    - [x] Configure `AUTH_USER_MODEL` in settings
+- [x] Backend: Registration API (Refactored)
+    - [x] Logic: Validate -> Cache (Redis) -> Send OTP (Step 1)
+    - [x] Logic: Verify OTP -> Create User in DB (Step 2)
+    - [x] Endpoint: `POST /api/v1/auth/registration-request/` (Step 1)
+    - [x] Endpoint: `POST /api/v1/auth/users/activation/` (Step 2)
+- [x] Frontend: Auth Store & Types (`apps/web`)
+    - [x] Define `User` interface in `types/auth.ts`
+    - [x] Implement `useAuth` hook (or similar state) to handle registration flow
+- [x] Frontend: Registration UI
+    - [x] Create `RegisterPage.tsx`
+    - [x] Form: Email, Phone, Password, Confirm Password, Role Selection
+    - [x] OTP Input Dialog/Screen
+    - [x] Handle success/error states (loading spinners, error messages)
 - [ ] Mobile/Capacitor Specifics
     - [ ] Ensure keyboard handling works on mobile (inputs visible)
 
@@ -46,8 +46,8 @@ so that I can create a verified account on the platform.
 ### Relevant Architecture Patterns
 - **User Model**: `modules.users.models.User`.
 - **Naming**: Python `phone_number` <-> API `phoneNumber` (Handled by `djangorestframework-camel-case`).
-- **Auth Strategy**: JWT via Djoser. The OTP flow might replace or augment standard Djoser activation.
-    - *Decision*: Use Djoser's `activation` logic if possible, or override `ActivationView` to accept OTP instead of UID/Token link if that helps UX (Short code vs Long Link). **For Mobile/SMS simulation**, a short 6-digit code stored in Redis with 5-min expiry is standard.
+- **Auth Strategy**: Custom "Deferred Creation" flow.
+    - *Decision*: User data is NOT inserted into DB until OTP is verified. Redis holds the temporary state. This prevents spam accounts in the `users` table.
 
 ### Technical Requirements
 - **Simulated OTP**: In Development, print OTP to server console or return in API response (debug mode only) for easy testing.
@@ -63,7 +63,31 @@ so that I can create a verified account on the platform.
 {{agent_model_name_version}}
 
 ### Completion Notes List
-- [ ] Verified User model creation
-- [ ] Tested Registration API via Postman/Curl
-- [ ] Verified Frontend Form validation
-- [ ] Confirmed OTP simulation works
+- [x] Verified User model creation
+- [x] Tested Registration API via Postman/Curl
+- [x] Verified Frontend Form validation (including Confirm Password)
+- [x] Confirmed OTP simulation works
+
+### File List
+- [NEW] [apps.py](file:///apps/api/modules/users/apps.py)
+- [NEW] [models.py](file:///apps/api/modules/users/models.py)
+- [NEW] [test_models.py](file:///apps/api/modules/users/tests/test_models.py)
+- [NEW] [0001_initial.py](file:///apps/api/modules/users/migrations/0001_initial.py)
+- [NEW] [pytest.ini](file:///apps/api/pytest.ini)
+- [MODIFY] [settings.py](file:///apps/api/config/settings.py)
+- [MODIFY] [urls.py](file:///apps/api/config/urls.py)
+- [NEW] [serializers.py](file:///apps/api/modules/users/serializers.py)
+- [NEW] [views.py](file:///apps/api/modules/users/views.py)
+- [NEW] [email.py](file:///apps/api/modules/users/email.py)
+- [NEW] [services.py](file:///apps/api/modules/users/services.py)
+- [NEW] [activation.html](file:///apps/api/templates/email/activation.html)
+- [NEW] [test_registration.py](file:///apps/api/modules/users/tests/test_registration.py)
+- [NEW] [test_activation.py](file:///apps/api/modules/users/tests/test_activation.py)
+- [NEW] [auth.ts](file:///apps/web/src/types/auth.ts)
+- [NEW] [useAuth.ts](file:///apps/web/src/hooks/useAuth.ts)
+- [NEW] [useAuth.test.tsx](file:///apps/web/src/hooks/__tests__/useAuth.test.tsx)
+- [NEW] [RegisterForm.tsx](file:///apps/web/src/components/auth/RegisterForm.tsx)
+- [NEW] [OTPDialog.tsx](file:///apps/web/src/components/auth/OTPDialog.tsx)
+- [NEW] [page.tsx](file:///apps/web/src/app/auth/register/page.tsx)
+- [NEW] [RegisterForm.test.tsx](file:///apps/web/src/components/auth/__tests__/RegisterForm.test.tsx)
+

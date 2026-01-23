@@ -41,8 +41,8 @@ story_location: c:/Users/steve/OneDrive/Documents/market online 2/_bmad-output/i
 
 development_status:
   epic-1: in-progress
-  1-1-project-initial-setup: review
-  1-2-user-registration-otp: ready-for-dev
+  1-1-project-initial-setup: done
+  1-2-user-registration-otp: in-progress
   1-3-authentication-jwt-management: ready-for-dev
   1-4-role-based-profiles: ready-for-dev
   1-5-kyc-document-upload: ready-for-dev

@@ -19,15 +19,15 @@ market-online-2/
 
 ```bash
 # Install dependencies
-pnpm install
+npm install
 
 # Start development servers
-pnpm dev
+npm run dev
 ```
 
 ## Scripts
 
-- `pnpm dev` - Start all development servers
-- `pnpm build` - Build all packages
-- `pnpm test` - Run all tests
-- `pnpm lint` - Lint all packages
+- `npm run dev` - Start all development servers
+- `npm run build` - Build all packages
+- `npm test` - Run all tests
+- `npm run lint` - Lint all packages

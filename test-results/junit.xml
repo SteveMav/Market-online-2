@@ -1,0 +1,14 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="8.579196">
+<testsuite name="example.spec.ts" timestamp="2026-01-22T15:02:59.585Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.006" errors="0">
+<testcase name="Smoke Test › should load homepage and verify title" classname="example.spec.ts" time="1.006">
+</testcase>
+</testsuite>
+<testsuite name="example.spec.ts" timestamp="2026-01-22T15:02:59.585Z" hostname="firefox" tests="1" failures="0" skipped="0" time="4.583" errors="0">
+<testcase name="Smoke Test › should load homepage and verify title" classname="example.spec.ts" time="4.583">
+</testcase>
+</testsuite>
+<testsuite name="example.spec.ts" timestamp="2026-01-22T15:02:59.585Z" hostname="webkit" tests="1" failures="0" skipped="0" time="1.778" errors="0">
+<testcase name="Smoke Test › should load homepage and verify title" classname="example.spec.ts" time="1.778">
+</testcase>
+</testsuite>
+</testsuites>

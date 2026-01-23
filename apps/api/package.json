@@ -1,0 +1,12 @@
+{
+    "name": "@market-online-2/api",
+    "version": "0.0.1",
+    "private": true,
+    "scripts": {
+        "dev": ".venv\\Scripts\\python manage.py runserver 0.0.0.0:8000",
+        "test": ".venv\\Scripts\\pytest",
+        "lint": "echo 'No python linter configured yet'",
+        "db:migrate": ".venv\\Scripts\\python manage.py migrate",
+        "db:makemigrations": ".venv\\Scripts\\python manage.py makemigrations"
+    }
+}

@@ -1,6 +1,6 @@
 # Story 1.1: Project Initial Setup
 
-Status: review
+Status: done
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -89,6 +89,11 @@ Claude Sonnet 4 (Antigravity)
 - Next.js 16.1.4 with React 19.2.3
 - Capacitor 7.x dependencies added to package.json, config created
 
+### Code Review Notes - 2026-01-22
+- [x] Fixed: Added `apps/api/package.json` to enable Turborepo integration for backend
+- [x] Fixed: Updated README to use `npm` instead of `pnpm`
+- [x] Fixed: Hardened `settings.py` DEBUG default to False
+
 ## File List
 
 ### New Files
@@ -110,6 +115,7 @@ Claude Sonnet 4 (Antigravity)
 - `apps/web/next.config.ts` - Next.js config
 - `apps/web/tsconfig.json` - TypeScript config
 - `apps/web/src/` - Next.js App Router source
+- `apps/api/package.json` - Backend Turborepo bridge
 
 ## Change Log
 

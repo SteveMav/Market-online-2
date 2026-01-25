@@ -20,22 +20,23 @@ classification:
 An integrated "Trust & Logistics" ecosystem for Kinshasa and major RDC cities, combining a multi-vendor marketplace, last-mile delivery, and secure escrow payments. The goal is to digitize informal commerce by solving the "Trust Gap" between buyers, sellers, and independent couriers.
 
 **Core Differentiator:**
-Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" secures both the goods and the money through a unique **Double Handshake** (QR Code chain of custody) and **Floating Debt** model, enabling secure C2C/B2C transactions even for unbanked actors.
+Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" secures both the goods and the money through a unique **Double Handshake** (QR Code chain of custody) and **Floating Debt** model, enabling secure C2C/B2C transactions even for unbanked actors. The platform employs a **Unified Onboarding** strategy: simple access for everyone as a buyer, with friction-free progressive activation for sellers and couriers.
 
 **Target Audience:**
-*   **Buyers:** Urban residents fearing scams, seeking convenience and security.
-*   **Sellers:** Shop owners needing broader reach without logistics headaches.
-*   **Couriers:** Young motorists with assets (bike) but little capital, seeking flexible income.
+*   **Buyers:** Urban residents fearing scams, seeking convenience and security. (Default role for all users).
+*   **Sellers:** Shop owners needing broader reach without logistics headaches. (Activated role).
+*   **Couriers:** Young motorists with assets (bike) but little capital, seeking flexible income. (Activated role).
 
 ## 2. Success Criteria
 
 ### User Success
-*   **Acheteur (Buyer):** Reçoit exactement ce qu'il a commandé ou est remboursé instantanément (fin de la peur de l'arnaque). Expérience d'achat fluide et sécurisée.
-*   **Vendeur (Seller):** Reçoit des commandes sans avoir à tenir un inventaire temps réel complexe. Gestion simplifiée grâce au "Availability Check".
-*   **Livreur (Courier):** Peut commencer à gagner de l'argent sans barrière à l'entrée insurmontable (système de caution et dette flottante).
+*   **Acheteur (Buyer):** Reçoit exactement ce qu'il a commandé ou est remboursé instantanément (fin de la peur de l'arnaque). Inscription en < 30 secondes.
+*   **Vendeur (Seller):** Reçoit des commandes sans avoir à tenir un inventaire temps réel complexe. Activation fluide du statut "Pro" depuis le compte acheteur.
+*   **Livreur (Courier):** Peut commencer à gagner de l'argent rapidement après validation de son profil.
 
 ### Business Success
 *   **Taux de succès des livraisons :** > 90% (grâce à la validation QR et la vérification de disponibilité).
+*   **Taux de Conversion (Activation) :** > 15% des utilisateurs activent un profil Vendeur ou Livreur.
 *   **Adoption Mobile Money :** > 50% des transactions (vs Cash) pour sécuriser les flux.
 *   **Fraude :** < 1% des transactions (pertes sèches dues aux vols livreurs ou arnaques acheteurs).
 *   **Adoption Locale :** Le système gère efficacement la réalité du Cash tout en poussant vers le digital.
@@ -55,7 +56,7 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 ### MVP - Minimum Viable Product (Phase 1)
 **Focus:** "Trust & Transaction First" - Transaction sécurisée de la commande à la livraison.
 
-*   **Core Interfaces :** Mobile App (Acheteur/Livreur) + Web Dashboard (Vendeur/Admin).
+*   **Core Interfaces :** Mobile App (Unified App for Buyer/Courier) + Web Dashboard (Seller/Admin).
 *   **Trust System :** Système QR Code (Double Handshake : Vendeur->Livreur, Livreur->Acheteur).
 *   **Finance :** Intégration Mobile Money, Escrow System, Wallet Utilisateur, Dette Flottante.
 *   **Logistique MVP :** Assignation basique (Rayon 5km), Tracking GPS Temps Réel.
@@ -79,30 +80,33 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 ### 1. Acheteur : "L'achat inquiet mais rassuré"
 **Persona :** *Sarah, 28 ans, employée de bureau.*
 *   **Situation :** A besoin d'un nouveau téléphone, craint les arnaques fréquentes en ligne.
-*   **Journey :** Navigue sur l'app -> Trouve iPhone 12 -> Paie via Mobile Money (Fonds en Escrow) -> Reçoit QR code unique -> Suit livreur -> Inspecte colis -> Présente QR au livreur -> **Transaction Validée**.
+*   **Journey :** Télécharge l'app -> S'inscrit (Tel/Password) -> Navigue sur le catalogue -> Trouve iPhone 12 -> Paie via Mobile Money (Fonds en Escrow) -> Reçoit QR code unique -> Suit livreur -> Inspecte colis -> Présente QR au livreur -> **Transaction Validée**.
 *   **Outcome :** Reçoit notif "Transaction complétée". Consulte historique sur Dashboard.
 
 ### 2. Vendeur : "La gestion sans stress"
 **Persona :** *Moussa, 35 ans, commerçant électronique.*
-*   **Situation :** Boutique physique active, stock web incertain.
-*   **Journey :** Reçoit notif "Nouvelle commande" -> Vérifie rayon -> Clique "Confirmer Disponibilité" -> Livreur arrive -> Scanne QR du livreur (Transfert responsabilité) -> Reçoit notif "Livraison réussie" -> Fonds débloqués sur Wallet.
+*   **Situation :** Utilisateur existant (Acheteur), possède une boutique physique et veut vendre.
+*   **Journey :** Va dans "Profil" -> Clique "Devenir Vendeur" -> Remplit infos boutique & Upload ID -> Attend validation (24h) -> Reçoit notif "Compte Vendeur Activé".
+*   **Selling Journey :** Reçoit notif "Nouvelle commande" -> Vérifie rayon -> Clique "Confirmer Disponibilité" -> Livreur arrive -> Scanne QR du livreur (Transfert responsabilité) -> Reçoit notif "Livraison réussie" -> Fonds débloqués sur Wallet.
 *   **Outcome :** Vente réalisée sans gestion de stock complexe. Dashboard financier à jour.
 
 ### 3. Livreur : "L'opportunité sans capital"
 **Persona :** *Junior, 22 ans, étudiant motorisé.*
-*   **Situation :** Veut travailler, possède une moto mais pas de capital pour acheter la marchandise.
-*   **Journey :** Passe "En Ligne" -> Accepte course -> Va chez Moussa -> Scanne colis (Dette Flottante activée) -> Livre chez Sarah -> Scanne QR Sarah -> **Dette effacée + Gain crédité**.
+*   **Situation :** Utilisateur existant (Acheteur), veut travailler avec sa moto.
+*   **Journey :** Va dans "Profil" -> Clique "Devenir Livreur" -> Upload infos véhicule & ID -> Attend validation -> Reçoit notif "Compte Livreur Activé".
+*   **Delivery Journey :** Passe "En Ligne" -> Accepte course -> Va chez Moussa -> Scanne colis (Dette Flottante activée) -> Livre chez Sarah -> Scanne QR Sarah -> **Dette effacée + Gain crédité**.
 *   **Outcome :** Gains immédiats visibles sur Dashboard. Progression vers statut "Platine".
 
 ### 4. Admin/Support : "Le Juge de Paix"
 **Persona :** *Admin Operator.*
-*   **Situation :** Litige sur une course.
-*   **Journey :** Reçoit alerte "Litige" -> Consulte "Timeline de Preuve" (Logs GPS, Scans, Horodatage) -> Tranche le litige (Remboursement/Paiement) -> Ferme ticket.
+*   **Situation :** Litige sur une course ou Validation de nouveaux comptes.
+*   **Journey (Validation) :** Reçoit alerte "Nouveau Vendeur/Livreur" -> Vérifie documents (KYC) -> Approuve/Rejette le compte.
+*   **Journey (Litige) :** Reçoit alerte "Litige" -> Consulte "Timeline de Preuve" (Logs GPS, Scans, Horodatage) -> Tranche le litige (Remboursement/Paiement) -> Ferme ticket.
 
 ## 5. Domain-Specific Requirements (Fintech & Logistics RDC)
 
 ### Compliance & Regulatory
-*   **KYC (Know Your Customer) :** Obligatoire pour Vendeurs/Livreurs (ID valide). Lite pour Acheteurs (Phone OTP).
+*   **KYC (Know Your Customer) :** Obligatoire pour l'Activation Vendeur/Livreur (ID valide). Lite pour Acheteurs (Phone Verification).
 *   **Multi-Devise :** Support natif Franc Congolais (CDF) et Dollar Américain (USD). Taux de change géré.
 
 ### Technical Constraints
@@ -110,12 +114,13 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 *   **Geography :** GPS Pin-drop mandatory due to imprecise address systems. Visual landmarks support.
 
 ### Security
-*   **Device Integrity :** Block rooted devices/mock locations for Courier App.
+*   **Device Integrity :** Block rooted devices/mock locations for Courier operations.
 *   **Escrow Logic :** Strict state machine for funds (Locked -> In Transit -> Released).
 
 ## 6. Innovation & Novel Patterns
 
 ### Detected Innovations
+*   **Unified Graph User Model:** All users are Buyers first; roles are attribute layers added via Progressive Activation.
 *   **Trust Protocol "Double Handshake":** Cryptographic chain of custody via physical QR scans replaces paper signatures.
 *   **Financial Inclusion "Floating Debt":** Platform covers stock cost strictly during transit time to enable unbanked couriers.
 *   **"Availability Check" Workflow:** Asynchronous stock confirmation tailored to informal markets.
@@ -123,6 +128,7 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 ### Validation Approach
 *   **Wizard of Oz Test:** Manual simulation of QR handshake in Kinshasa markets.
 *   **Financial Pilot:** 100-trip test to verify "Floating Debt" loss rates vs commissions.
+*   **Onboarding Funnel A/B Test:** Test conversion rates of "Instant Buyer" vs "Upfront Selection".
 
 ## 7. Project-Type Requirements (Hybrid Web + Mobile)
 
@@ -139,10 +145,11 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 ## 8. Functional Requirements (Capability Contract)
 
 ### Authentication & User Management
-*   **FR-AUTH-1:** Register via Email + Phone Number.
-*   **FR-AUTH-2:** Email OTP for verification (MVP cost saving).
-*   **FR-AUTH-3:** KYC Upload (ID Card) for Sellers/Couriers.
-*   **FR-AUTH-4:** Admin validation workflow for Seller/Courier accounts.
+*   **FR-AUTH-1:** Register via Email OR Phone Number + Password (Simple Unified Sign-up).
+*   **FR-AUTH-2:** OTP Verification for Phone/Email (Security check).
+*   **FR-ACT-1 (Seller Activation):** Workflow to request Seller status, including Store Details and KYC document upload.
+*   **FR-ACT-2 (Courier Activation):** Workflow to request Courier status, including Vehicle Details and KYC document upload.
+*   **FR-AUTH-4:** Admin validation workflow for Seller/Courier activation requests.
 
 ### Dashboard & Analytics
 *   **FR-DASH-1 (Seller):** View active orders, sales history, wallet balance, performance stats.

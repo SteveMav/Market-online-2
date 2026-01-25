@@ -122,20 +122,29 @@ So that I have a foundation to build the features upon.
 **And** The Capacitor context is initialized in `apps/web`
 **And** The application runs locally with `npm run dev`
 
-### Story 1.2: User Registration & OTP
+### Story 1.2: Unified User Registration & Activation
+ 
+ As a User (Buyer/Future Seller/Future Courier),
+ I want to register simply as a Buyer first, and then activate my Seller or Courier specific profile later,
+ So that I can start using the platform immediately with minimal friction.
+ 
+ **Acceptance Criteria:**
+ 
+ **Given** I am a guest on the registration page
+ **When** I submit my Email or Phone number + Password
+ **Then** A standard "Buyer" account is created immediately
+ **And** I am logged in and redirected to the home page (Marketplace)
+ 
+ **Given** I am a logged-in Buyer
+ **When** I navigate to my Profile and click "Become a Seller"
+ **Then** I enter the Seller Activation Workflow (FR-ACT-1)
+ **And** I can provide my Shop Detals and Upload KYC
+ 
+ **Given** I am a logged-in Buyer
+ **When** I navigate to my Profile and click "Become a Courier"
+ **Then** I enter the Courier Activation Workflow (FR-ACT-2)
+ **And** I can provide my Vehicle Details and Upload KYC
 
-As a User (Buyer/Seller/Courier),
-I want to register with my Email and Phone number and verify it via OTP,
-So that I can create a verified account on the platform.
-
-**Acceptance Criteria:**
-
-**Given** I am a guest on the registration page
-**When** I submit my email and phone number
-**Then** A "Pending" user account is created
-**And** An OTP is sent to my email (simulated in dev)
-**When** I enter the correct OTP
-**Then** My account status changes to "Active" (for Buyers) or "Pending Profile" (for Sellers/Couriers)
 
 ### Story 1.3: Authentication & JWT Management
 
@@ -153,21 +162,22 @@ So that I don't have to enter my credentials every time.
 **When** My access token expires
 **Then** The client automatically refreshes it using the refresh token
 
-### Story 1.4: Role-Based Profiles
+### Story 1.4: Detailed Profile Activation Forms
+ 
+ As a User activating a Pro role (Seller/Courier),
+ I want to input my specific business or vehicle details,
+ So that my profile is complete and ready for admin validation.
+ 
+ **Acceptance Criteria:**
+ 
+ **Given** I am in the "Become a Seller" flow
+ **When** I fill in the Shop Name, Description, and Address
+ **Then** A VendorProfile is created with status "PENDING_VALIDATION"
+ 
+ **Given** I am in the "Become a Courier" flow
+ **When** I select my Vehicle Type (Moto/Car/Van) and enter Plate Number
+ **Then** A CourierProfile is created with status "PENDING_VALIDATION"
 
-As a Seller or Courier,
-I want to complete my specific profile information,
-So that I can operate on the platform with the correct permissions.
-
-**Acceptance Criteria:**
-
-**Given** I am a logged-in user with no specific profile
-**When** I select "Become a Seller"
-**Then** I can fill in my Shop Name and Description
-**And** A VendorProfile is linked to my User account
-**When** I select "Become a Courier"
-**Then** I can fill in my Vehicle Type and Plate Number
-**And** A CourierProfile is linked to my User account
 
 ### Story 1.5: KYC Document Upload
 

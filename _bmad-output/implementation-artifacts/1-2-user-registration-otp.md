@@ -14,28 +14,28 @@ so that I can create a verified account on the platform.
 
 1. **Given** I am a guest on the registration page
 2. **When** I submit my email and phone number
-3. **Then** A "Pending" user account is created
+3. **Then** A standard "Buyer" (default) account is created
 4. **And** An OTP is sent to my email (simulated in dev)
 5. **When** I enter the correct OTP
-6. **Then** My account status changes to "Active" (for Buyers) or "Pending Profile" (for Sellers/Couriers)
+6. **Then** My account status changes to "Active"
 
 ## Tasks / Subtasks
 
 - [x] Backend: Custom User Model (`apps/api/modules/users`)
     - [x] Create `CustomUser` model inheriting from `AbstractUser`
-    - [x] Add fields: `phone_number` (unique), `role` (Buyer/Seller/Courier), `is_verified`
+    - [x] Add fields: `phone_number` (unique), `is_vendor` (bool, default=False), `is_courier` (bool, default=False), `is_verified`
     - [x] Configure `AUTH_USER_MODEL` in settings
 - [x] Backend: Registration API (Refactored)
     - [x] Logic: Validate -> Cache (Redis) -> Send OTP (Step 1)
     - [x] Logic: Verify OTP -> Create User in DB (Step 2)
-    - [x] Endpoint: `POST /api/v1/auth/registration-request/` (Step 1)
-    - [x] Endpoint: `POST /api/v1/auth/users/activation/` (Step 2)
+    - [x] Endpoint: `POST /api/v1/users/register/` (Step 1)
+    - [x] Endpoint: `POST /api/v1/users/activation/` (Step 2)
 - [x] Frontend: Auth Store & Types (`apps/web`)
     - [x] Define `User` interface in `types/auth.ts`
     - [x] Implement `useAuth` hook (or similar state) to handle registration flow
 - [x] Frontend: Registration UI
     - [x] Create `RegisterPage.tsx`
-    - [x] Form: Email, Phone, Password, Confirm Password, Role Selection
+    - [x] Form: Email, Phone, Password, Confirm Password (NO Role Selection)
     - [x] OTP Input Dialog/Screen
     - [x] Handle success/error states (loading spinners, error messages)
 - [ ] Mobile/Capacitor Specifics
@@ -46,7 +46,7 @@ so that I can create a verified account on the platform.
 ### Relevant Architecture Patterns
 - **User Model**: `modules.users.models.User`.
 - **Naming**: Python `phone_number` <-> API `phoneNumber` (Handled by `djangorestframework-camel-case`).
-- **Auth Strategy**: Custom "Deferred Creation" flow.
+- **Auth Strategy**: custom "Deferred Creation" flow or direct creation with "is_active=False".
     - *Decision*: User data is NOT inserted into DB until OTP is verified. Redis holds the temporary state. This prevents spam accounts in the `users` table.
 
 ### Technical Requirements

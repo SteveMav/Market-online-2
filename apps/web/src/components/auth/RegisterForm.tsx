@@ -65,24 +65,7 @@ export const RegisterForm = () => {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                     {/* Role Selection */}
-                    <div>
-                        <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">I am a...</label>
-                        <div className="grid grid-cols-3 gap-2">
-                            {(['buyer', 'seller', 'courier'] as UserRole[]).map((role) => (
-                                <button
-                                    key={role}
-                                    type="button"
-                                    onClick={() => setFormData(prev => ({ ...prev, role }))}
-                                    className={`py-2 px-1 text-sm font-medium rounded-lg capitalize transition-all border ${formData.role === role
-                                        ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white shadow-md'
-                                        : 'bg-transparent text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800'
-                                        }`}
-                                >
-                                    {role}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
+                    {/* Role Selection Removed - Default is Buyer */}
 
                     <div className="space-y-4">
                         <div>

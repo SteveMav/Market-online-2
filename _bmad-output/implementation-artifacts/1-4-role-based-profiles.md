@@ -26,14 +26,15 @@ so that I can operate on the platform with the correct permissions.
     - [ ] Create `VendorProfile` model (user=OneToOne, shop_name, description, status)
     - [ ] Create `CourierProfile` model (user=OneToOne, vehicle_type, plate_number, status)
     - [ ] Run migrations
-- [ ] Backend: Profile APIs
-    - [ ] Endpoint `POST /api/v1/profiles/vendor/` (Create/Update)
-    - [ ] Endpoint `POST /api/v1/profiles/courier/` (Create/Update)
-    - [ ] Ensure `request.user` is used to link the profile automatically
+- [ ] Backend: Profile Request APIs (User Upgrade)
+    - [ ] Endpoint `POST /api/v1/users/vendor-request/` (Creates VendorProfile with status=PENDING)
+    - [ ] Endpoint `POST /api/v1/users/courier-request/` (Creates CourierProfile with status=PENDING)
+    - [ ] Logic: Ensure `request.user` is used to link the profile automatically
+    - [ ] Logic: Update user flags (`is_vendor`, `is_courier` - optionally, or rely on profile existence)
     - [ ] Permission: IsAuthenticated
 - [ ] Frontend: Role Onboarding Views
-    - [ ] Create `BecomeSellerPage.tsx`
-    - [ ] Create `BecomeCourierPage.tsx`
+    - [ ] Create `BecomeSellerPage.tsx` (Protected Route)
+    - [ ] Create `BecomeCourierPage.tsx` (Protected Route)
     - [ ] Form validation (Shop Name required, Plate Number required if vehicle > bicycle)
 - [ ] Frontend: Profile Context/State Update
     - [ ] Update `useAuth` to fetch and store the user's active profiles (`user.vendor_profile`, `user.courier_profile`)
@@ -44,7 +45,8 @@ so that I can operate on the platform with the correct permissions.
 ### Relevant Architecture Patterns
 - **Database Schema**:
     - `users_customuser` (Base Identity)
-    - `marketplace_vendorprofile` (Seller Role - *Decision: Place in marketplace module or users module?* -> Architecture suggests `modules/users` for profiles or `modules/marketplace` for the vendor entity. Let's place `VendorProfile` in `modules/marketplace` and `CourierProfile` in `modules/logistics` to keep domains clean, linked via OneToOne to `AUTH_USER_MODEL`.)
+    - `marketplace_vendorprofile` (Seller Role - *Decision:* Place in `modules/marketplace` linked OneToOne to `AUTH_USER_MODEL`.)
+    - `logistics_courierprofile` (Courier Role - *Decision:* Place in `modules/logistics` linked OneToOne to `AUTH_USER_MODEL`.)
 - **Permissions**:
     - Custom permissions `IsVendor` and `IsCourier` will be needed for future stories. Implement them now adjacent to the profiles.
 

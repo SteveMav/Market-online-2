@@ -145,6 +145,17 @@ npx cap init
 *   **State Management:** **TanStack Query** (React Query).
     *   *Rationale:* Manages server state validation, caching, and background refetching naturally.
 
+#### User Identity & Roles (Refined)
+
+*   **Role Strategy:** **Scalable Role Flags + Linked Profiles**.
+    *   *Change:* Replaced fixed "Role Selection" with a dynamic system.
+    *   **User Model:** Contains flags `is_vendor` and `is_courier` (Boolean). default=`False`.
+    *   **Profile Models:** `VendorProfile` and `CourierProfile` (OneToOne to User) store role-specific data (KYC, Vehicles).
+    *   *Rationale:* Allows a single user to organically grow from Buyer -> Vendor -> Courier without account migration.
+*   **Validation:**
+    *   Role activation is decoupled from Registration.
+    *   User starts as "Buyer". Requesting "Vendor" status triggers a validation workflow (KYC) before setting `is_vendor=True`.
+
 ### Authentication & Security
 
 *   **Auth Method:** **JWT (JSON Web Tokens)**.
@@ -159,6 +170,16 @@ npx cap init
     *   *Impact:* Allows generating TypeScript client (`openapi-typescript-codegen`) to ensure frontend types always match backend models.
 *   **Real-time:** **Django Channels**.
     *   *Use Cases:* Chat, Courier Location Streaming, Order Status Updates.
+
+#### Auth & Registration Flow
+
+*   **Registration (`POST /register`):**
+    *   **Input:** Email, Password, Name only. NO role selection.
+    *   **Outcome:** Creates a standard user (Buyer).
+*   **Role Upgrades:**
+    *   **Vendors:** `POST /users/vendor-request/` -> creates `VendorProfile` (Status: Pending).
+    *   **Couriers:** `POST /users/courier-request/` -> creates `CourierProfile` (Status: Pending).
+    *   *Validation:* Logic resides in `users.services.RoleService`.
 
 ### Frontend Architecture
 
@@ -344,6 +365,10 @@ market-online-2/
 **Epic: Escrow Financials**
 *   **Backend:** `apps/api/modules/finance/services.py` (Ledger `transfer()` atomic transactions).
 *   **Frontend:** `apps/web/src/components/features/finance/WalletBalance.tsx`.
+
+**Epic: User Registration & Provisioning**
+*   **Backend:** `apps/api/modules/users/services.py` (RoleService: Handle upgrades, KYC validation).
+*   **Database:** `apps/api/modules/users/models.py` (User, VendorProfile, CourierProfile).
 
 ### Integration Points
 

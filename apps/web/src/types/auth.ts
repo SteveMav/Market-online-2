@@ -14,6 +14,6 @@ export interface RegisterPayload {
     password: string;
     username: string;
     phoneNumber: string;
-    role: UserRole;
+    role?: UserRole;
     re_password?: string;
 }

@@ -60,9 +60,16 @@ describe('RegisterForm', () => {
                 phoneNumber: '+243999999999',
                 password: 'password123',
                 re_password: 'password123',
-                role: 'buyer' // Default
+                role: 'buyer' // Default role should be always buyer without selection
             });
         });
+    });
+
+    it('does NOT show role selection options', () => {
+        render(<RegisterForm />);
+        expect(screen.queryByText('I am a...')).toBeNull();
+        expect(screen.queryByText('seller')).toBeNull();
+        expect(screen.queryByText('courier')).toBeNull();
     });
 
     it('shows OTP dialog after successful registration', async () => {

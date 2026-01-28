@@ -7,8 +7,8 @@ Status: done
 ## Story
 
 As a Developer,
-I want to initialize the Monorepo structure with Django, Next.js, and Capacitor,
-so that I have a foundation to build the features upon.
+I want to initialize the Monorepo structure with Django, Next.js, and Capacitor, and configure the core Design System and i18n engine,
+so that I have a solid, bilingual, and styled foundation to build the features upon.
 
 ## Acceptance Criteria
 
@@ -18,6 +18,8 @@ so that I have a foundation to build the features upon.
 4. **And** Docker Compose spins up Postgres and Redis successfully
 5. **And** The Capacitor context is initialized in `apps/web`
 6. **And** The application runs locally with `npm run dev`
+7. **And** `next-intl` is configured for French (default) and English
+8. **And** TailwindCSS is configured with the "Trust Emerald" and "Obsidian Platinum" color tokens
 
 ## Tasks / Subtasks
 
@@ -41,6 +43,18 @@ so that I have a foundation to build the features upon.
     - [x] Update `package.json` scripts to run backend and frontend concurrently
     - [x] Verify `npm run dev` starts both servers
     - [x] Verify Database connection from Django
+- [ ] Setup Internationalization (i18n)
+    - [ ] Install `next-intl` in `apps/web`
+    - [ ] Configure `src/i18n` with support for `fr` (default) and `en`
+    - [ ] Create initial `messages/fr.json` and `messages/en.json`
+    - [ ] Setup Backend Language support (Middleware + headers)
+- [ ] Setup Design System (Shadcn + Tailwind)
+    - [ ] Configure `tailwind.config.ts` with Color Palette:
+        - `primary`: Emerald-600 (#059669)
+        - `background`: Slate-950 (#020617)
+        - `secondary`: Amber-500 (#f59e0b)
+    - [ ] Configure Fonts: Inter (Body) and Outfit (Headings) via `next/font`
+    - [ ] Initialize Shadcn globals.css with Dark Mode by default
 
 ## Dev Notes
 

@@ -28,7 +28,7 @@ The PRD highlights a complex interaction model centering on "Trust" and "Logisti
 - **Connectivity:** "Offline-First" is the primary architectural driver for the mobile apps.
 - **Security:** Device integrity checks (NFR-SEC-1) against rooted devices are critical for the Courier app to prevent GPS spoofing.
 - **Performance:** low latency for scans (<2s) and notifications (<5s) directly impacts the "trust" perception.
-- **Localization:** Multi-currency (CDF/USD) impacts all financial data structures.
+- **Localization:** Multi-currency (CDF/USD) and Multi-language (French/English) support across all interfaces.
 
 **Scale & Complexity:**
 - Primary domain: **Fintech-enabled Marketplace & Logistics**
@@ -94,7 +94,8 @@ npx cap init
 *   **Mobile:** Capacitor 7.x (Native Runtime - aligned with latest stacks)
 
 **Styling Solution:**
-*   **Web/Mobile:** TailwindCSS (via ShadcnUI) configuration shared in `packages/ui` or configured in `apps/web`.
+*   **Web/Mobile:** TailwindCSS + **Shadcn UI** + **Lucide Icons** (aligned with UX Spec).
+*   **Animations:** **Framer Motion** for micro-interactions (Success, Handshake) and transitions.
 
 **Build Tooling:**
 *   **Monorepo:** Turborepo for task orchestration (build, lint, test).
@@ -150,7 +151,7 @@ npx cap init
 *   **Role Strategy:** **Scalable Role Flags + Linked Profiles**.
     *   *Change:* Replaced fixed "Role Selection" with a dynamic system.
     *   **User Model:** Contains flags `is_vendor` and `is_courier` (Boolean). default=`False`.
-    *   **Profile Models:** `VendorProfile` and `CourierProfile` (OneToOne to User) store role-specific data (KYC, Vehicles).
+    *   **Profile Models:** `VendorProfile` and `CourierProfile` (OneToOne to User) store role-specific data (KYC, Vehicles) and **language preference**.
     *   *Rationale:* Allows a single user to organically grow from Buyer -> Vendor -> Courier without account migration.
 *   **Validation:**
     *   Role activation is decoupled from Registration.
@@ -187,6 +188,15 @@ npx cap init
     *   *Note:* Need to ensure `output: 'export'` compatibility or hybrid rendering strategy for Capacitor.
 *   **Mobile Bridge:** **Capacitor**.
     *   *Architecture:* The web app detects it is running in "Native Shell" mode to enable specific Native Plugins (Camera, Geolocation) vs Web APIs.
+
+### Internationalization (i18n)
+
+*   **Frontend:** **next-intl**.
+    *   *Rationale:* Seamless integration with Next.js App Router, supports routing (e.g., `/fr/dashboard`) and locale detection.
+    *   *Storage:* Persist language preference in LocalStorage (for guest/onboarding) and sync to User Profile upon login.
+*   **Backend:** Standard **Django i18n**.
+    *   *Pattern:* API generally returns machine-readable error codes. Frontend maps codes to localized strings.
+    *   *Headers:* API clients send `Accept-Language` header to support potential backend-generated messages (e.g., email templates).
 
 ### Infrastructure & Deployment
 
@@ -286,7 +296,8 @@ To ensure `TanStack Query` works smoothly, we standardize responses:
 
 **All AI Agents MUST:**
 1.  **Respect the Language Barrier:** Never write snake_case in TS or camelCase in Python variables.
-2.  **Use Type Definitions:** Frontend agents must use generated types (`interface User`) rather than `any`.
+2.  **Respect Globalization:** No hardcoded text in UI components. ALL user-facing strings must use the i18n library (e.g., `t('welcome_message')`).
+3.  **Use Type Definitions:** Frontend agents must use generated types (`interface User`) rather than `any`.
 3.  **Audit Offline Mode:** When implementing a feature, explicitly check "How does this behave without internet?"
 
 **Anti-Patterns:**

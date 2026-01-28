@@ -7,8 +7,8 @@ Status: ready-for-dev
 ## Story
 
 As a User,
-I want to log in securely and stay authenticated across app restarts,
-so that I don't have to enter my credentials every time.
+I want to stay authenticated across app restarts using my secure tokens,
+so that I don't have to verify my phone number every time I open the app.
 
 ## Acceptance Criteria
 
@@ -24,10 +24,10 @@ so that I don't have to enter my credentials every time.
 
 - [ ] Backend: Configure JWT (`apps/api/config/settings.py`)
     - [ ] Configure `SIMPLE_JWT` settings (Lifetime: 15m Access, 7d Refresh)
-    - [ ] Enable `HttpOnly` Cookies configuration in Djoser/SimpleJWT if using Cookie approach for Web
-- [ ] Frontend: Auth Service (`apps/web`)
-    - [ ] Implement `login(email, password)` method
-    - [ ] Implement `logout()` method (clear tokens)
+    - [ ] Enable `HttpOnly` Cookies configuration if applicable, or standard Bearer Token response
+- [ ] Frontend: Auth Store Actions (`apps/web`)
+    - [ ] Implement `logout()` method (clear tokens + redirect to Splash)
+    - [ ] Implement `checkAuth()` method (validate token on startup)
     - [ ] Implement `refreshToken()` logic (Axios interceptor)
 - [ ] Frontend: Secure Storage Strategy
     - [ ] Create `token-storage.ts` abstraction
@@ -35,10 +35,7 @@ so that I don't have to enter my credentials every time.
     - [ ] Mobile: Use `@capacitor/preferences` (formerly Storage) or `@capacitor-community/secure-storage`
 - [ ] Frontend: Protected Route Wrapper
     - [ ] Create `ProtectedRoute.tsx` component or HOC
-    - [ ] Redirect to `/login` if no valid token exists/refresh fails
-- [ ] Frontend: Login UI
-    - [ ] Create `LoginPage.tsx`
-    - [ ] Link to Register page
+    - [ ] Redirect to `/` (Splash) if no valid token exists/refresh fails
 
 ## Dev Notes
 

@@ -1,7 +1,12 @@
 ---
-stepsCompleted: ['step-01-init', 'step-02-discovery', 'step-03-success', 'step-04-journeys', 'step-05-domain', 'step-06-innovation', 'step-07-project-type', 'step-08-scoping', 'step-09-functional', 'step-10-nonfunctional', 'step-11-polish']
+stepsCompleted: ['step-e-01-discovery', 'step-e-02-review', 'step-e-03-edit']
 inputDocuments: ['_bmad-output/analysis/brainstorming-session-2026-01-20.md']
 workflowType: 'prd'
+workflow: 'edit'
+lastEdited: '2026-01-27'
+editHistory:
+  - date: '2026-01-27'
+    changes: 'Updated project-type, functional and non-functional requirements to specify bilingual support (French primary, English secondary).'
 classification:
   projectType: "Hybrid (Web + Mobile App)"
   domain: "E-commerce & Fintech"
@@ -134,7 +139,7 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 
 ### Technical Architecture
 *   **Backend:** Django (Python) + DRF + PostgreSQL + Redis/Celery (Async Tasks) + Django Channels (WebSockets).
-*   **Frontend Web:** Next.js (React) + ShadcnUI + TailwindCSS.
+*   **Frontend Web:** Next.js (React) + ShadcnUI + TailwindCSS + **i18n support (e.g., next-intl)**.
 *   **Mobile:** Capacitor wrapping Next.js code for Native Android/iOS Apps.
 *   **Deployment:** Dockerized containers.
 
@@ -147,6 +152,8 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 ### Authentication & User Management
 *   **FR-AUTH-1:** Register via Email OR Phone Number + Password (Simple Unified Sign-up).
 *   **FR-AUTH-2:** OTP Verification for Phone/Email (Security check).
+*   **FR-SYS-1 (Language):** System supports UI toggling between French (Default) and English.
+*   **FR-SYS-2 (Localization):** All system notifications and static text must be localizable.
 *   **FR-ACT-1 (Seller Activation):** Workflow to request Seller status, including Store Details and KYC document upload.
 *   **FR-ACT-2 (Courier Activation):** Workflow to request Courier status, including Vehicle Details and KYC document upload.
 *   **FR-AUTH-4:** Admin validation workflow for Seller/Courier activation requests.
@@ -194,4 +201,5 @@ Unlike simple classifieds (Jiji) or pure logistics (Yango), "Market Online 2" se
 *   **NFR-REL-1:** 99.9% Availability target during business hours.
 
 ### Usability
-*   **NFR-UX-1:** Interface in Standard French.
+*   **NFR-UX-1:** Interface primarily in Standard French, with complete English support as a secondary language (i18n ready).
+*   **NFR-UX-2 (Localization):** All static UI text, error messages, and notifications must be available in both languages.

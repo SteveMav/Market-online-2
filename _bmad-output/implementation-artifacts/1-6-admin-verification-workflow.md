@@ -26,7 +26,7 @@ so that only verified actors operate on the platform.
     - [ ] Endpoint `GET /api/v1/admin/kyc-pending/` (List all pending profiles)
     - [ ] Endpoint `POST /api/v1/admin/kyc-action/` (Approve/Reject)
         - [ ] Payload: `{ profile_id, type: 'vendor'|'courier', action: 'approve'|'reject', reason?: string }`
-        - [ ] Logic: Update `kyc_status`, Send Email/Push Notification (Simulated)
+        - [ ] Logic: Update `kyc_status`, Send SMS/Push/Email Notification (based on user preference)
     - [ ] Permission: `IsAdminUser` (Django staff)
 - [ ] Frontend: Admin Dashboard (`apps/web`)
     - [ ] Create `AdminLayout` (Sidebar, Navbar)
@@ -34,7 +34,7 @@ so that only verified actors operate on the platform.
     - [ ] List Component: DataTable with "View Document" button
     - [ ] Modal: Review Document (Show Image), Approve Button, Reject Button (with Textarea)
 - [ ] Notification System Integration (Mock)
-    - [ ] Create a `NotificationService` that simply logs to console for now (e.g. "Sending email to user@test.com: Your KYC is approved")
+    - [ ] Create a `NotificationService` that logs to console (e.g. "Sending SMS to +243...: Your KYC is approved")
 
 ## Dev Notes
 

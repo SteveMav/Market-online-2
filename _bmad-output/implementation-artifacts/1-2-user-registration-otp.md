@@ -1,4 +1,4 @@
-# Story 1.2: User Registration & OTP
+# Story 1.2: Invisible Onboarding (Phone + OTP) & Language
 
 Status: ready-for-dev
 
@@ -7,37 +7,38 @@ Status: ready-for-dev
 ## Story
 
 As a User (Buyer/Seller/Courier),
-I want to register with my Email and Phone number and verify it via OTP,
-so that I can create a verified account on the platform.
+I want to select my language and sign in using just my Phone Number and an OTP (Invisible Onboarding),
+so that I can access the platform instantly without remembering a password.
 
 ## Acceptance Criteria
 
-1. **Given** I am a guest on the registration page
-2. **When** I submit my email and phone number
-3. **Then** A standard "Buyer" (default) account is created
-4. **And** An OTP is sent to my email (simulated in dev)
-5. **When** I enter the correct OTP
-6. **Then** My account status changes to "Active"
+1. **Given** I am launching the app for the first time
+2. **When** I see the Splash Screen
+3. **Then** I am prompted to select my language (Français / English)
+4. **And** The app saves this preference locally
+5. **And** I am presented with a simple "Enter Phone Number" screen
+6. **When** I submit my phone number
+7. **Then** An OTP is sent via SMS (simulated in dev)
+8. **When** I enter the correct OTP
+9. **Then** If I am a new user, a Buyer account is created automatically (Invisible Onboarding)
+10. **And** I am logged in immediately without needing a password
 
 ## Tasks / Subtasks
 
-- [x] Backend: Custom User Model (`apps/api/modules/users`)
-    - [x] Create `CustomUser` model inheriting from `AbstractUser`
-    - [x] Add fields: `phone_number` (unique), `is_vendor` (bool, default=False), `is_courier` (bool, default=False), `is_verified`
-    - [x] Configure `AUTH_USER_MODEL` in settings
-- [x] Backend: Registration API (Refactored)
-    - [x] Logic: Validate -> Cache (Redis) -> Send OTP (Step 1)
-    - [x] Logic: Verify OTP -> Create User in DB (Step 2)
-    - [x] Endpoint: `POST /api/v1/users/register/` (Step 1)
-    - [x] Endpoint: `POST /api/v1/users/activation/` (Step 2)
-- [x] Frontend: Auth Store & Types (`apps/web`)
-    - [x] Define `User` interface in `types/auth.ts`
-    - [x] Implement `useAuth` hook (or similar state) to handle registration flow
-- [x] Frontend: Registration UI
-    - [x] Create `RegisterPage.tsx`
-    - [x] Form: Email, Phone, Password, Confirm Password (NO Role Selection)
-    - [x] OTP Input Dialog/Screen
-    - [x] Handle success/error states (loading spinners, error messages)
+- [ ] Backend: User Model Refinement
+    - [ ] Update `CustomUser` to allow `email` to be blank/optional
+    - [ ] Ensure `phone_number` is the primary unique identifier
+    - [ ] Configure `djoser` or auth backend to support Passwordless (OTP-only) login
+- [ ] Backend: Auth API
+    - [ ] Endpoint `POST /auth/otp/request/`: Accepts { phoneNumber } -> Sends OTP
+    - [ ] Endpoint `POST /auth/otp/verify/`: Accepts { phoneNumber, code } -> Returns JWT Token
+    - [ ] Logic: Auto-create user if phone doesn't exist during Verify step
+- [ ] Frontend: Onboarding Flow (`apps/web`)
+    - [ ] Create `SplashScreen.tsx` with Language Selector (Set Locale)
+    - [ ] Create `PhoneInput.tsx` with country code handling (+243 default)
+    - [ ] Create `OTPInput.tsx` (Auto-advance, Paste support)
+    - [ ] Implement `useAuth.loginWithPhone(phone)` and `useAuth.verifyOtp(phone, code)`
+    - [ ] Remove legacy Email/Password registration forms
 - [ ] Mobile/Capacitor Specifics
     - [ ] Ensure keyboard handling works on mobile (inputs visible)
 

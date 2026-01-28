@@ -107,6 +107,21 @@ FR-DASH-3: Epic 5 - Admin Dashboard
 
 **Goal:** "Je peux m'inscrire et prouver qui je suis pour accéder à la plateforme de confiance."
 
+### Story 1.0: Internationalization & Localization Engine
+
+As a Developer,
+I want to set up the i18n infrastructure for Next.js and Django,
+So that the entire platform can seamlessly switch between French and English.
+
+**Acceptance Criteria:**
+
+**Given** The project is initialized
+**When** I configure `next-intl` (Frontend) and `django-modeltranslation` or standard i18n (Backend)
+**Then** All static text in the UI is loaded from translation files
+**And** The API accepts `Accept-Language` headers
+**And** Error messages from the backend are returned in the requested language
+**And** The default language is set to French (fr-CD)
+
 ### Story 1.1: Project Initial Setup
 
 As a Developer,
@@ -122,17 +137,38 @@ So that I have a foundation to build the features upon.
 **And** The Capacitor context is initialized in `apps/web`
 **And** The application runs locally with `npm run dev`
 
+### Story 1.1b: Design System & UI Kit Setup
+
+As a Developer,
+I want to configure the visual design foundation (Colors, Fonts, Spacing) and install the component library,
+So that all future UI development follows the "Premium Utility" design specification.
+
+**Acceptance Criteria:**
+
+**Given** The Next.js app is initialized
+**When** I configure TailwindCSS with the `ux-design-specification.md` tokens
+**Then** I have defined the Color Palette (Trust Emerald, Obsidian Slate, Alert Amber)
+**And** I have configured the Fonts (Inter for body, Outfit for headings)
+**And** I have initialized Shadcn UI with the correct base settings
+**And** I have created the core `globals.css` with the custom utility classes (glassmorphism)
+
 ### Story 1.2: Unified User Registration & Activation
  
  As a User (Buyer/Future Seller/Future Courier),
- I want to register simply as a Buyer first, and then activate my Seller or Courier specific profile later,
- So that I can start using the platform immediately with minimal friction.
+ I want to register simply as a Buyer first, choosing my preferred language, and then activate my Seller or Courier specific profile later,
+ So that I can start using the platform immediately with minimal friction in my native language.
  
  **Acceptance Criteria:**
+ 
+ **Given** I am launching the app for the first time
+ **When** I see the Splash Screen
+ **Then** I am prompted to select my language (Français / English)
+ **And** The app interface updates immediately to the selected language
  
  **Given** I am a guest on the registration page
  **When** I submit my Email or Phone number + Password
  **Then** A standard "Buyer" account is created immediately
+ **And** My language preference is saved to my profile
  **And** I am logged in and redirected to the home page (Marketplace)
  
  **Given** I am a logged-in Buyer
@@ -161,6 +197,21 @@ So that I don't have to enter my credentials every time.
 **And** I can access protected routes
 **When** My access token expires
 **Then** The client automatically refreshes it using the refresh token
+
+### Story 1.3b: Profile Settings & Language Persistence
+
+As a User,
+I want to change my language preference in my settings,
+So that I can switch between French and English at any time.
+
+**Acceptance Criteria:**
+
+**Given** I am logged in
+**When** I go to "Profile > Preferences"
+**And** I toggle the Language switch (FR/EN)
+**Then** The UI updates instantly without reloading the page overhead
+**And** The preference is synced to my Backend Profile
+**And** Future notifications are sent in this new language
 
 ### Story 1.4: Detailed Profile Activation Forms
  
@@ -354,6 +405,8 @@ So that I can prove I received the goods and delivered them safely.
 **And** I scan it successfully
 **Then** The order state updates to "DELIVERED" (Handshake 2)
 **And** This action works offline and syncs when possible
+**And** I receive immediate Haptic Feedback (Vibration) and a "Success Sound"
+**And** The screen shows a full-screen Green Success Animation (Optimistic UI) before server confirmation
 
 ### Story 3.5: In-App Chat & Notifications
 
